@@ -4,7 +4,10 @@
 <div class="row justify-content-center">
     <div class="col-md-7">
         <div class="card shadow-sm">
-            <div class="card-header bg-dark text-white fw-bold">Ringkasan Tagihan & Pembayaran</div>
+            <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                <span>Ringkasan Tagihan & Pembayaran</span>
+                <a href="{{ url('/riwayat') }}" class="btn-close btn-close-white" aria-label="Close" title="Kembali ke Riwayat"></a>
+            </div>
             <div class="card-body">
                 <p><strong>Meja:</strong> {{ $reservasi->meja->nomor_meja }} ({{ $reservasi->jumlah_tamu }} Tamu)</p>
                 <p><strong>Jadwal:</strong> {{ $reservasi->tanggal_reservasi }} pukul {{ $reservasi->waktu_reservasi }}</p>
