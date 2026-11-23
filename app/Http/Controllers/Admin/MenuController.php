@@ -19,7 +19,7 @@ class MenuController extends Controller
     {
         $request->validate([
             'nama_menu' => 'required|string|max:255',
-            'kategori' => 'required|string',
+            'kategori' => 'required|in:Makanan,Minuman',
             'harga' => 'required|numeric|min:0',
             'deskripsi' => 'nullable|string',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -42,7 +42,7 @@ class MenuController extends Controller
 
         $request->validate([
             'nama_menu' => 'required|string|max:255',
-            'kategori' => 'required|string',
+            'kategori' => 'required|in:Makanan,Minuman',
             'harga' => 'required|numeric|min:0',
             'deskripsi' => 'nullable|string',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',

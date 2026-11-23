@@ -9,7 +9,7 @@
 </div>
 
 <div class="table-responsive">
-    <table class="table table-bordered bg-white shadow-sm align-middle">
+    <table class="table table-bordered bg-white align-middle">
         <thead class="table-dark">
             <tr>
                 <th>No</th>
@@ -69,10 +69,9 @@
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label">Kategori</label>
-                                        <select name="kategori" class="form-select">
+                                        <select name="kategori" class="form-select" required>
                                             <option value="Makanan" {{ $menu->kategori == 'Makanan' ? 'selected' : '' }}>Makanan</option>
                                             <option value="Minuman" {{ $menu->kategori == 'Minuman' ? 'selected' : '' }}>Minuman</option>
-                                            <option value="Dessert" {{ $menu->kategori == 'Dessert' ? 'selected' : '' }}>Dessert</option>
                                         </select>
                                     </div>
                                     <div class="mb-3">
@@ -125,7 +124,6 @@
                         <select name="kategori" class="form-select" required>
                             <option value="Makanan">Makanan</option>
                             <option value="Minuman">Minuman</option>
-                            <option value="Dessert">Dessert</option>
                         </select>
                     </div>
                     <div class="mb-3">
