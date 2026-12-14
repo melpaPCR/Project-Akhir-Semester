@@ -1,94 +1,79 @@
 @extends('layouts.app')
 
 @section('content')
-<h3 class="fw-bold mb-3">Riwayat Reservasi Saya</h3>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Riwayat Reservasi dan Pesanan</h3>
+        <p class="text-muted small mb-0">Lihat daftar reservasi meja serta status konfirmasi pembayaran Anda</p>
+    </div>
+    <a href="{{ url('/reservasi') }}" class="btn btn-brown btn-sm px-3">+ Reservasi Baru</a>
+</div>
 
-@forelse($reservasis as $res)
-    <div class="card shadow-sm mb-3">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-            <div>
-                <span class="badge bg-dark me-2">#RK-{{ str_pad($res->id_reservasi, 4, '0', STR_PAD_LEFT) }}</span>
-                <strong>{{ $res->meja->nomor_meja }}</strong> — {{ $res->tanggal_reservasi }} ({{ $res->waktu_reservasi }})
-            </div>
-            <div>
-                @if($res->status_reservasi === 'dikonfirmasi')
-                    <span class="badge bg-success text-uppercase">Dikonfirmasi</span>
-                @elseif($res->status_reservasi === 'dibatalkan')
-                    <span class="badge bg-danger text-uppercase">Ditolak</span>
-                @elseif($res->status_reservasi === 'selesai')
-                    <span class="badge bg-primary text-uppercase">Selesai</span>
-                @elseif($res->status_reservasi === 'menunggu_konfirmasi')
-                    <span class="badge bg-warning text-dark text-uppercase">Menunggu Konfirmasi</span>
-                @else
-                    <span class="badge bg-secondary text-uppercase">{{ str_replace('_', ' ', $res->status_reservasi) }}</span>
-                @endif
-            </div>
-        </div>
-        <div class="card-body">
-            <p class="mb-2"><strong>Pesanan Menu:</strong></p>
-            <ul class="mb-3">
-                @foreach($res->pesanan as $item)
-                    <li>{{ $item->menu->nama_menu }} ({{ $item->jumlah }}x) - Rp {{ number_format($item->subtotal, 0, ',', '.') }}</li>
-                @endforeach
-            </ul>
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center border-top pt-3">
-                <p class="fw-bold fs-5 mb-0 text-success">Total: Rp {{ number_format($res->pesanan->sum('subtotal'), 0, ',', '.') }}</p>
-
-                <div>
-                    @if($res->status_reservasi === 'menunggu_pembayaran')
-                        <a href="{{ url('/reservasi/' . $res->id_reservasi . '/pembayaran') }}" class="btn btn-warning btn-sm">Selesaikan Pembayaran</a>
-                    @elseif($res->status_reservasi === 'dikonfirmasi')
-                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalTiket{{ $res->id_reservasi }}">
-                            <i class="bi bi-ticket-perforated me-1"></i> Lihat E-Ticket Reservasi
-                        </button>
-                    @elseif($res->status_reservasi === 'dibatalkan')
-                        <a href="{{ url('/reservasi') }}" class="btn btn-outline-dark btn-sm">Buat Reservasi Baru</a>
-                    @endif
-                </div>
-            </div>
+<!-- 3 Kartu Ringkasan -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-figma p-3">
+            <small class="text-muted">Total Reservasi</small>
+            <h3 class="fw-bold mb-0">{{ $reservasis->count() }}</h3>
         </div>
     </div>
-
-    <!-- Modal E-Ticket Pelanggan -->
-    @if($res->status_reservasi === 'dikonfirmasi')
-        <div class="modal fade" id="modalTiket{{ $res->id_reservasi }}" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header bg-dark text-white">
-                        <h5 class="modal-title"><i class="bi bi-ticket-perforated text-warning me-2"></i>E-Ticket Restoran Kita</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="text-center border-bottom pb-3 mb-3">
-                            <small class="text-muted text-uppercase">Kode Booking Resmi</small>
-                            <h2 class="fw-bold text-dark mb-1">#RK-{{ str_pad($res->id_reservasi, 4, '0', STR_PAD_LEFT) }}</h2>
-                            <span class="badge bg-success">LUNAS & TERKONFIRMASI</span>
-                        </div>
-                        <div class="row g-2 small mb-3">
-                            <div class="col-6"><strong>Nama Pemesan:</strong><br>{{ Auth::user()->nama }}</div>
-                            <div class="col-6"><strong>Meja & Tamu:</strong><br>{{ $res->meja->nomor_meja }} ({{ $res->jumlah_tamu }} Orang)</div>
-                            <div class="col-6"><strong>Tanggal:</strong><br>{{ $res->tanggal_reservasi }}</div>
-                            <div class="col-6"><strong>Jam Kedatangan:</strong><br>{{ $res->waktu_reservasi }} WIB</div>
-                        </div>
-                        <div class="bg-light p-2 rounded small">
-                            <strong>Menu Pre-Order:</strong>
-                            <ul class="mb-0 mt-1">
-                                @foreach($res->pesanan as $item)
-                                    <li>{{ $item->menu->nama_menu }} ({{ $item->jumlah }}x)</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="modal-footer justify-content-between">
-                        <small class="text-muted">Tunjukkan tiket ini saat tiba di restoran.</small>
-                        <button type="button" class="btn btn-dark btn-sm" data-bs-dismiss="modal">Tutup</button>
-                    </div>
-                </div>
-            </div>
+    <div class="col-md-4">
+        <div class="card card-figma p-3">
+            <small class="text-muted">Dikonfirmasi</small>
+            <h3 class="fw-bold mb-0 text-success">{{ $reservasis->where('status_reservasi', 'dikonfirmasi')->count() }}</h3>
         </div>
-    @endif
-@empty
-    <div class="alert alert-secondary">Anda belum memiliki riwayat reservasi.</div>
-@endforelse
+    </div>
+    <div class="col-md-4">
+        <div class="card card-figma p-3">
+            <small class="text-muted">Menunggu Proses</small>
+            <h3 class="fw-bold mb-0 text-warning">{{ $reservasis->whereIn('status_reservasi', ['menunggu_pembayaran', 'menunggu_konfirmasi'])->count() }}</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Tabel Riwayat -->
+<div class="card card-figma p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Meja & Tamu</th>
+                    <th>Pesanan</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($reservasis as $res)
+                    <tr>
+                        <td>{{ $res->tanggal_reservasi }} &bull; {{ $res->waktu_reservasi }}</td>
+                        <td><strong>{{ $res->meja->nomor_meja }}</strong> ({{ $res->jumlah_tamu }} Tamu)</td>
+                        <td class="small">
+                            @foreach($res->pesanan as $item)
+                                {{ $item->menu->nama_menu }} ({{ $item->jumlah }}x)@if(!$loop->last), @endif
+                            @endforeach
+                        </td>
+                        <td class="fw-semibold">Rp {{ number_format($res->pesanan->sum('subtotal'), 0, ',', '.') }}</td>
+                        <td>
+                            @if($res->status_reservasi === 'dikonfirmasi')
+                                <span class="badge bg-success">Dikonfirmasi</span>
+                            @elseif($res->status_reservasi === 'dibatalkan')
+                                <span class="badge bg-danger">Ditolak</span>
+                            @elseif($res->status_reservasi === 'menunggu_pembayaran')
+                                <a href="{{ url('/reservasi/' . $res->id_reservasi . '/pembayaran') }}" class="btn btn-gold btn-sm">Bayar Sekarang</a>
+                            @else
+                                <span class="badge bg-warning text-dark">Menunggu Konfirmasi</span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">Belum ada riwayat reservasi.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection

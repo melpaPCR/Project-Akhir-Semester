@@ -1,77 +1,85 @@
 @extends('layouts.app')
 
 @section('content')
-<h3 class="fw-bold mb-4">Dashboard Admin</h3>
+<h3 class="fw-bold mb-1">Dashboard</h3>
+<p class="text-muted small mb-4">Ringkasan informasi reservasi dan operasional restoran</p>
 
-<div class="row g-3">
-    <!-- Kartu 1: Total Meja -> ke Kelola Meja -->
-    <div class="col-md-3">
-        <a href="{{ url('/admin/meja') }}" class="text-decoration-none">
-            <div class="card text-bg-dark shadow-sm h-100 card-hover">
-                <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                        <h6 class="mb-2">Total Meja</h6>
-                        <h2 class="fw-bold mb-0">{{ $totalMeja ?? 0 }}</h2>
-                    </div>
-                    <small class="mt-3 d-block opacity-75">Kelola Meja <i class="bi bi-arrow-right"></i></small>
-                </div>
+<!-- 3 Kartu Statistik Utama -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a href="{{ url('/admin/meja') }}" class="text-decoration-none text-dark">
+            <div class="card card-figma p-3 h-100">
+                <small class="text-muted">Total Meja</small>
+                <h2 class="fw-bold my-1">{{ $totalMeja ?? 0 }}</h2>
+                <small class="text-muted">Kelola data meja &rarr;</small>
             </div>
         </a>
     </div>
-
-    <!-- Kartu 2: Total Menu -> ke Kelola Menu -->
-    <div class="col-md-3">
-        <a href="{{ url('/admin/menu') }}" class="text-decoration-none">
-            <div class="card text-bg-primary shadow-sm h-100 card-hover">
-                <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                        <h6 class="mb-2">Total Menu</h6>
-                        <h2 class="fw-bold mb-0">{{ $totalMenu ?? 0 }}</h2>
-                    </div>
-                    <small class="mt-3 d-block opacity-75">Kelola Menu <i class="bi bi-arrow-right"></i></small>
-                </div>
+    <div class="col-md-4">
+        <a href="{{ url('/admin/menu') }}" class="text-decoration-none text-dark">
+            <div class="card card-figma p-3 h-100">
+                <small class="text-muted">Menu Tersedia</small>
+                <h2 class="fw-bold my-1">{{ $totalMenu ?? 0 }}</h2>
+                <small class="text-muted">Kelola daftar menu &rarr;</small>
             </div>
         </a>
     </div>
-
-    <!-- Kartu 3: Menunggu Konfirmasi -> ke Data Reservasi -->
-    <div class="col-md-3">
-        <a href="{{ url('/admin/reservasi') }}" class="text-decoration-none">
-            <div class="card text-bg-warning shadow-sm h-100 card-hover">
-                <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                        <h6 class="mb-2">Menunggu Konfirmasi</h6>
-                        <h2 class="fw-bold mb-0">{{ $menungguKonfirmasi ?? 0 }}</h2>
-                    </div>
-                    <small class="mt-3 d-block opacity-75">Verifikasi Sekarang <i class="bi bi-arrow-right"></i></small>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <!-- Kartu 4: Total Reservasi -> ke Data Reservasi -->
-    <div class="col-md-3">
-        <a href="{{ url('/admin/reservasi') }}" class="text-decoration-none">
-            <div class="card text-bg-success shadow-sm h-100 card-hover">
-                <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                        <h6 class="mb-2">Total Reservasi</h6>
-                        <h2 class="fw-bold mb-0">{{ $totalReservasi ?? 0 }}</h2>
-                    </div>
-                    <small class="mt-3 d-block opacity-75">Lihat Semua <i class="bi bi-arrow-right"></i></small>
-                </div>
+    <div class="col-md-4">
+        <a href="{{ url('/admin/reservasi') }}" class="text-decoration-none text-dark">
+            <div class="card card-figma p-3 h-100">
+                <small class="text-muted">Menunggu Konfirmasi / Total</small>
+                <h2 class="fw-bold my-1">{{ $menungguKonfirmasi ?? 0 }} / {{ $totalReservasi ?? 0 }}</h2>
+                <small class="text-muted">Lihat data reservasi &rarr;</small>
             </div>
         </a>
     </div>
 </div>
 
-<style>
-    .card-hover {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card-hover:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
-    }
-</style>
+<!-- Tabel Reservasi Terbaru (Sesuai Prototipe Figma) -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h5 class="fw-bold mb-0">Reservasi Terbaru</h5>
+        <small class="text-muted">Daftar reservasi pelanggan yang baru masuk</small>
+    </div>
+    <a href="{{ url('/admin/reservasi') }}" class="btn btn-brown btn-sm px-3">Lihat Semua Reservasi</a>
+</div>
+
+<div class="card card-figma p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID Reservasi</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Tanggal & Waktu</th>
+                    <th>Meja / Tamu</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($reservasiTerbaru ?? [] as $res)
+                    <tr>
+                        <td class="fw-semibold">#RSV-{{ str_pad($res->id_reservasi, 3, '0', STR_PAD_LEFT) }}</td>
+                        <td>{{ $res->user->nama }}</td>
+                        <td>{{ $res->tanggal_reservasi }} &bull; {{ $res->waktu_reservasi }}</td>
+                        <td>{{ $res->meja->nomor_meja }} ({{ $res->jumlah_tamu }} Tamu)</td>
+                        <td>
+                            @if($res->status_reservasi === 'dikonfirmasi')
+                                <span class="badge bg-success">Dikonfirmasi</span>
+                            @elseif($res->status_reservasi === 'dibatalkan')
+                                <span class="badge bg-danger">Ditolak</span>
+                            @else
+                                <span class="badge bg-warning text-dark">{{ str_replace('_', ' ', $res->status_reservasi) }}</span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">Belum ada reservasi masuk.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection

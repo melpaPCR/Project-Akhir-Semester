@@ -1,0 +1,104 @@
+/* Warna Tema Sesuai Prototype Figma Restoran Kita */
+:root {
+    --bg-cream: #FAF8F5;
+    --brown-primary: #5C4033;
+    --brown-hover: #473026;
+    --gold-accent: #C49A5B;
+    --gold-hover: #B08749;
+    --border-soft: #E6DFD5;
+    --text-dark: #2C221E;
+    --text-muted: #7A6F69;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Navbar & Logo Kotak "R" */
+.navbar-figma {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.logo-box {
+    background-color: var(--brown-primary);
+    color: #FFFFFF;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* Tombol Cokelat Utama & Emas */
+.btn-brown {
+    background-color: var(--brown-primary);
+    color: #FFFFFF;
+    border: none;
+}
+.btn-brown:hover {
+    background-color: var(--brown-hover);
+    color: #FFFFFF;
+}
+
+.btn-outline-brown {
+    border: 1px solid var(--brown-primary);
+    color: var(--brown-primary);
+    background-color: transparent;
+}
+.btn-outline-brown:hover,
+.btn-outline-brown.active {
+    background-color: var(--brown-primary);
+    color: #FFFFFF;
+}
+
+.btn-gold {
+    background-color: var(--gold-accent);
+    color: #FFFFFF;
+    border: none;
+}
+.btn-gold:hover {
+    background-color: var(--gold-hover);
+    color: #FFFFFF;
+}
+
+/* Kartu & Tabel Bersih */
+.card-figma {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+}
+
+.card-meja-selected {
+    border: 2px solid var(--brown-primary) !important;
+    background-color: #FDFBF8;
+}
+
+/* Sidebar Khusus Admin */
+.admin-sidebar {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.admin-sidebar .nav-link {
+    color: var(--text-dark);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: #F3EFEA;
+}
+
+.admin-sidebar .nav-link.active {
+    background-color: var(--brown-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+}

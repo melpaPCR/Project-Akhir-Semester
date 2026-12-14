@@ -11,7 +11,8 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('home');
+        $menuFavorit = Menu::take(3)->get();
+        return view('home', compact('menuFavorit'));
     }
 
     public function menu()
